@@ -24,6 +24,10 @@ def validate(text):
         raise ValueError(f"the excuse is {len(text)} chars, limit is {LIMIT}")
     if "five more minutes" not in text.lower():
         raise ValueError("the excuse must ask for five more minutes")
+    if not text.endswith("."):
+        raise ValueError("the excuse must be one complete sentence")
+    if text.count(".") != 1:
+        raise ValueError("the excuse must contain exactly one sentence")
     return len(text)
 
 
